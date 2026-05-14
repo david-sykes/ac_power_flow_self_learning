@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# uv / virtualenv
+.venv/
+.uv-cache/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Matplotlib output
+*.png
+*.pdf
+*.svg
+
+# Notes — keep
+!notes.md

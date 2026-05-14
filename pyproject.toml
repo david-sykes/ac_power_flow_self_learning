@@ -1,0 +1,20 @@
+[project]
+name = "power-flow-ac"
+version = "0.1.0"
+description = "Learn AC power flow in distribution networks from first principles"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "matplotlib>=3.8",
+    "networkx>=3.2",
+    "pytest>=8.0",
+]
+
+[project.optional-dependencies]
+spice = ["PySpice>=1.5"]
+
+[tool.pytest.ini_options]
+# Discover tests in exercise files (which start with a digit) as well as standard test_*.py files.
+python_files = ["[0-9][0-9]_*.py", "test_*.py"]
+python_functions = ["test_*"]
+addopts = "-ra"
