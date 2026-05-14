@@ -33,8 +33,8 @@ import pytest
 
 def solve(G: np.ndarray, i_inj: np.ndarray) -> np.ndarray:
     """Solve G v = i_inj and return the reduced voltage vector v."""
-    raise NotImplementedError("Implement me — use numpy.linalg.solve.")
-
+    v = np.linalg.solve(G, i_inj)
+    return v
 
 def solve_full(
     G_reduced: np.ndarray,
@@ -43,8 +43,10 @@ def solve_full(
     n_nodes: int,
 ) -> np.ndarray:
     """Same as solve() but return the FULL n_nodes-vector with V[ref] = 0 inserted."""
-    raise NotImplementedError("Implement me — call solve() and reinsert the zero.")
 
+    v_red = solve(G_reduced, i_reduced)
+    v = np.insert(v_red, ref, 0) 
+    return v
 
 # ============================================================================
 # TESTS

@@ -48,7 +48,38 @@ def verify_kcl(
     tol: float = 1e-9,
 ) -> bool:
     """Return True iff KCL holds at every node within tolerance."""
-    raise NotImplementedError("Implement me.")
+    passing = True
+    for n in range(len(voltages)):
+        print(f'Assessing node {n}')
+        v_n = voltages[n]
+        i_inj_n = i_inj[n]
+        i_tot = 0 # Currents +ve = into node
+        i_tot += i_inj_n
+        print(f"\tInjected current = {i_inj_n}")
+        for from_node, to_node, resistance_ohms in branches:
+            V_from = voltages[from_node]
+            V_to = voltages[to_node]
+
+            if to_node == n:
+                i = (V_from - V_to) / resistance_ohms
+                i_tot += i
+
+            elif from_node == n:
+                i = (V_from - V_to) / resistance_ohms
+                i_tot -= i
+
+            print(f"\tFrom {from_node} at {V_from}V to {to_node} at {V_to}V - current = {i}")
+
+        if i_tot <= tol:
+            pass
+        else:
+            passing = False
+            print(f"Kirchoff violated at node {n}")
+    
+    return passing
+    
+
+
 
 
 # ============================================================================

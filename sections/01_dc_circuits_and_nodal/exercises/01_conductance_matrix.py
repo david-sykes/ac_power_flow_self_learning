@@ -46,7 +46,22 @@ def build_conductance_matrix(
     The row/column corresponding to `ref` is removed; remaining rows/cols
     are in ascending node order.
     """
-    raise NotImplementedError("Implement me — see TASK in module docstring.")
+    G = np.zeros((n_nodes, n_nodes))
+
+
+    for from_node, to_node, resistance in branches:
+        S = 1 / resistance
+        G[from_node][from_node] += S
+        G[to_node][to_node] += S
+        G[from_node][to_node] -= S
+        G[to_node][from_node] -= S
+    
+    G = np.delete(G, ref, axis=0)
+    G = np.delete(G, ref, axis=1)
+
+    return G
+
+
 
 
 # ============================================================================
