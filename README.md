@@ -23,7 +23,7 @@ open CURRICULUM.md
 Each section lives in `sections/NN_<topic>/` and contains:
 
 - `concepts.md` — theory, derivations, worked example
-- `exercises/NN_*.py` — one self-contained file per exercise: spec docstring, stub functions for you to fill in, and embedded pytest tests
+- `exercises/NN_*.py` — one self-contained file per exercise: spec docstring, stub functions for you to fill in, and embedded pytest tests. Roughly 3 exercises per section.
 - `notes.md` — your scratchpad (starts empty, fill in as you learn)
 
 **Workflow per exercise:**

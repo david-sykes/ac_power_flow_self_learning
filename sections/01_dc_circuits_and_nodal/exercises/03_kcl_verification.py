@@ -63,12 +63,13 @@ def verify_kcl(
             if to_node == n:
                 i = (V_from - V_to) / resistance_ohms
                 i_tot += i
+                print(f"\tFrom {from_node} at {V_from}V to {to_node} at {V_to}V - current = {i}")
 
             elif from_node == n:
                 i = (V_from - V_to) / resistance_ohms
                 i_tot -= i
 
-            print(f"\tFrom {from_node} at {V_from}V to {to_node} at {V_to}V - current = {i}")
+                print(f"\tFrom {from_node} at {V_from}V to {to_node} at {V_to}V - current = {i}")
 
         if i_tot <= tol:
             pass

@@ -59,28 +59,79 @@ UNBALANCED_BRIDGE: list[Branch] = [
 def build_conductance_matrix(
     branches: list[Branch], n_nodes: int, ref: int
 ) -> np.ndarray:
-    """Reduced (n-1)x(n-1) conductance matrix. (From exercise 01.)"""
-    raise NotImplementedError("Paste your working implementation from 01.")
+    """Return the reduced (n_nodes - 1) x (n_nodes - 1) conductance matrix.
 
+    The row/column corresponding to `ref` is removed; remaining rows/cols
+    are in ascending node order.
+    """
+    G = np.zeros((n_nodes, n_nodes))
+
+
+    for from_node, to_node, resistance in branches:
+        S = 1 / resistance
+        G[from_node][from_node] += S
+        G[to_node][to_node] += S
+        G[from_node][to_node] -= S
+        G[to_node][from_node] -= S
+    
+    G = np.delete(G, ref, axis=0)
+    G = np.delete(G, ref, axis=1)
+
+    return G
 
 def solve(G: np.ndarray, i_inj: np.ndarray) -> np.ndarray:
-    """Reduced voltage vector. (From exercise 02.)"""
-    raise NotImplementedError("Paste your working implementation from 02.")
-
+    """Solve G v = i_inj and return the reduced voltage vector v."""
+    v = np.linalg.solve(G, i_inj)
+    return v
 
 def solve_full(
-    G_reduced: np.ndarray, i_reduced: np.ndarray, ref: int, n_nodes: int
+    G_reduced: np.ndarray,
+    i_reduced: np.ndarray,
+    ref: int,
+    n_nodes: int,
 ) -> np.ndarray:
-    """Full voltage vector with V[ref]=0 inserted. (From exercise 02.)"""
-    raise NotImplementedError("Paste your working implementation from 02.")
+    """Same as solve() but return the FULL n_nodes-vector with V[ref] = 0 inserted."""
+
+    v_red = solve(G_reduced, i_reduced)
+    v = np.insert(v_red, ref, 0) 
+    return v
 
 
 def verify_kcl(
-    branches: list[Branch], voltages: np.ndarray, i_inj: np.ndarray,
+    branches: list[Branch],
+    voltages: np.ndarray,
+    i_inj: np.ndarray,
     tol: float = 1e-9,
 ) -> bool:
-    """KCL check. (From exercise 03.)"""
-    raise NotImplementedError("Paste your working implementation from 03.")
+    """Return True iff KCL holds at every node within tolerance."""
+    passing = True
+    for n in range(len(voltages)):
+        print(f'Assessing node {n}')
+        v_n = voltages[n]
+        i_inj_n = i_inj[n]
+        i_tot = 0 # Currents +ve = into node
+        i_tot += i_inj_n
+        print(f"\tInjected current = {i_inj_n}")
+        for from_node, to_node, resistance_ohms in branches:
+            V_from = voltages[from_node]
+            V_to = voltages[to_node]
+
+            if to_node == n:
+                i = (V_from - V_to) / resistance_ohms
+                i_tot += i
+
+            elif from_node == n:
+                i = (V_from - V_to) / resistance_ohms
+                i_tot -= i
+
+
+        if i_tot <= tol:
+            pass
+        else:
+            passing = False
+            print(f"Kirchoff violated at node {n}")
+    
+    return passing
 
 
 # ============================================================================
@@ -102,7 +153,20 @@ def study_bridge(
 
     You do NOT need to call verify_kcl inside here — the tests will do that.
     """
-    raise NotImplementedError("Implement me — orchestrate the three steps.")
+
+    G = build_conductance_matrix(branches, n_nodes, ref)
+    i_full = np.zeros(n_nodes)
+    i_full[1] = injection_at_node_1
+    i_reduced = np.delete(i_full, ref)
+
+    v = solve_full(
+        G,
+        i_reduced,
+        ref,
+        n_nodes
+    )
+
+    return v
 
 
 # ============================================================================

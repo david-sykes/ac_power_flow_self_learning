@@ -13,8 +13,8 @@ The physics of a single circuit, with the linear algebra of multi-node analysis 
 | #  | Section                                | Status | What you build |
 |----|----------------------------------------|--------|----------------|
 | 01 | [DC circuits & nodal analysis](sections/01_dc_circuits_and_nodal/concepts.md) | ✅ | DC nodal solver: $G\mathbf{v}=\mathbf{i}$ |
-| 02 | AC sinusoids                           | ⬜     | Generate / visualise sinusoidal signals; RMS, frequency, phase |
-| 03 | Phasors                                | ⬜     | Convert between time-domain and phasor representations |
+| 02 | [AC sinusoids](sections/02_ac_sinusoids/concepts.md) | ✅ | Generate / visualise sinusoidal signals; RMS, frequency, phase |
+| 03 | [Phasors](sections/03_phasors/concepts.md) | 🚧     | Convert between time-domain and phasor representations |
 | 04 | Impedance & admittance                 | ⬜     | Model R, L, C in steady-state AC; $Z$, $Y$, $|Z|\angle\theta$ |
 | 05 | Complex power                          | ⬜     | Compute $S = VI^*$, decompose into $P$ and $Q$ |
 
