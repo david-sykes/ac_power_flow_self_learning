@@ -48,6 +48,8 @@ Where distribution diverges from transmission, and why OpenDSS exists.
 | 13 | Unbalanced three-phase               | ⬜     | Extend Y-bus and power flow to 3-phase asymmetric networks |
 | 14 | Distribution components              | ⬜     | Models for transformers, regulators, ZIP loads, distributed lines |
 | 15 | Typical analyses                     | ⬜     | Voltage profile, losses, Q support, voltage collapse |
+| 16 | Reverse power flow & DER             | ⬜     | Model DER injection; detect/quantify reverse flow when generation exceeds local load |
+| 17 | Voltage support & reactive power     | ⬜     | $P$–$Q$ injection, smart-inverter Volt-VAR/Volt-Watt control, voltage regulation via $Q$ |
 
 ## Part V — OpenDSS
 
@@ -55,9 +57,9 @@ Use a real tool, having earned the right to.
 
 | #  | Section                              | Status | What you build |
 |----|--------------------------------------|--------|----------------|
-| 16 | OpenDSS intro                        | ⬜     | Drive OpenDSS from Python via `OpenDSSDirect.py` |
-| 17 | OpenDSS vs your solver               | ⬜     | Run the same case both ways; reconcile differences |
-| 18 | Capstone — feeder study              | ⬜     | A small realistic feeder analysis with reporting |
+| 18 | OpenDSS intro                        | ⬜     | Drive OpenDSS from Python via `OpenDSSDirect.py` |
+| 19 | OpenDSS vs your solver               | ⬜     | Run the same case both ways; reconcile differences |
+| 20 | Capstone — feeder study              | ⬜     | A small realistic feeder analysis with reporting |
 
 ---
 
@@ -68,4 +70,5 @@ Use a real tool, having earned the right to.
 - Solve a balanced AC power flow with Newton–Raphson, by hand if needed.
 - Run an unbalanced three-phase power flow on a real feeder in OpenDSS.
 - Diagnose convergence failures, voltage violations, and reactive power issues.
+- Model DER injection, reverse power flow, and reactive voltage support (smart-inverter Volt-VAR).
 - Know when to use BFS vs Newton–Raphson, and why.
