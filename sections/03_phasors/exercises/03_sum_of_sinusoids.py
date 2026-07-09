@@ -45,6 +45,30 @@ import pytest
 # YOUR IMPLEMENTATION
 # ============================================================================
 
+def polar_to_rect(magnitude: float, angle: float) -> complex:
+    """Return magnitude * e^{j * angle} as a complex number."""
+    return magnitude * cmath.exp(1j*angle)
+
+
+def rect_to_polar(z: complex) -> tuple[float, float]:
+    """Return (magnitude, angle_radians) for z, with angle in (-π, π]."""
+    # TODO: implement
+    magnitude = math.sqrt(z.imag**2 + z.real**2)
+    angle = math.atan2(z.imag, z.real)
+    return magnitude, angle
+
+def add_polar(
+    m1: float, a1: float, m2: float, a2: float
+) -> tuple[float, float]:
+    """Add two phasors given in polar form, return the sum in polar form."""
+    # TODO: implement
+    c1 = polar_to_rect(m1, a1)
+    c2 = polar_to_rect(m2, a2)
+    c3 = c1 + c2
+    return rect_to_polar(c3)
+
+
+
 def sum_sinusoids(
     components: Iterable[tuple[float, float]],
 ) -> tuple[float, float]:
@@ -53,7 +77,16 @@ def sum_sinusoids(
     All components share an (unspecified) angular frequency ω.
     """
     # TODO: implement
-    ...
+    if len(components) > 0:
+        initial_magnitude, initial_angle = components[0]
+        initial_rect = polar_to_rect(initial_magnitude, initial_angle)
+        for magnitude, angle in components[1:]:
+            c_rect = polar_to_rect(magnitude, angle)
+            initial_rect += c_rect
+        out_magnitude, out_angle = rect_to_polar(initial_rect)
+        return out_magnitude, out_angle
+    else:
+        return 0,0
 
 
 # ============================================================================

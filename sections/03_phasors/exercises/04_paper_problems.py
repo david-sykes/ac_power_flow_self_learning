@@ -33,17 +33,17 @@ import pytest
 # Q1. v(t) = 50 cos(ω t + π/6).
 #     Write its phasor in polar form (magnitude and angle in radians)
 #     and in rectangular form (real and imaginary parts).
-Q1_magnitude: float = ...
-Q1_angle_rad: float = ...
-Q1_real: float = ...
-Q1_imag: float = ...
+Q1_magnitude: float = 50
+Q1_angle_rad: float = math.pi / 6
+Q1_real: float = (Q1_magnitude * cmath.exp(1j*Q1_angle_rad)).real
+Q1_imag: float = (Q1_magnitude * cmath.exp(1j*Q1_angle_rad)).imag
 
 
 # Q2. v(t) = 10 sin(ω t + π/4).
 #     Convert to canonical cosine form first, then write its phasor in
 #     polar form. (Hint: sin θ = cos(θ - π/2).)
-Q2_magnitude: float = ...
-Q2_angle_rad: float = ...
+Q2_magnitude: float = 10
+Q2_angle_rad: float = math.pi/4 - math.pi/2
 
 
 # Q3. Two voltages at the same ω:
@@ -51,16 +51,16 @@ Q2_angle_rad: float = ...
 #         v_b(t) =  8 cos(ω t + π/2)
 #     Their sum v_a(t) + v_b(t) = V_m cos(ω t + φ). What are V_m and φ?
 #     (Phasor sum: 6 + 8j.)
-Q3_sum_magnitude: float = ...
-Q3_sum_phase_rad: float = ...
+Q3_sum_magnitude: float = math.sqrt(6**2+8**2)
+Q3_sum_phase_rad: float = (math.atan2(8,6))
 
 
 # Q4. A current phasor (peak-magnitude convention) is I = 2 - 2j amps.
 #     What is its peak amplitude (to 4 d.p.)?
 #     What is its phase in radians (to 4 d.p.)?
 #     Write i(t) as a cosine — what's the angle that goes in cos(ω t + ...)?
-Q4_peak: float = ...
-Q4_phase_rad: float = ...
+Q4_peak: float = math.sqrt(8)
+Q4_phase_rad: float = (math.atan2(-2,2))
 
 
 # Q5. A voltage phasor is V = 100 ∠ π/3 V (peak-magnitude convention,
@@ -69,8 +69,8 @@ Q4_phase_rad: float = ...
 #     ω = 2π · 50 rad/s.
 #     What is the *peak amplitude* of dv/dt (to 2 d.p.)?
 #     What is its *phase* in radians (to 4 d.p., in (-π, π])?
-Q5_derivative_peak: float = ...
-Q5_derivative_phase_rad: float = ...
+Q5_derivative_peak: float = 100*2*math.pi*50
+Q5_derivative_phase_rad: float = math.pi/3 + math.pi/2
 
 
 # Q6. Conversion between phasor conventions.
@@ -78,8 +78,8 @@ Q5_derivative_phase_rad: float = ...
 #     convention, as is standard in power). What is the equivalent
 #     *peak-magnitude* phasor V_peak in rectangular form?
 #     (Hint: only the magnitude changes; the angle is identical.)
-Q6_peak_real: float = ...
-Q6_peak_imag: float = ...
+Q6_peak_real: float = 230 * math.sqrt(2)
+Q6_peak_imag: float = 0
 
 
 # ============================================================================
