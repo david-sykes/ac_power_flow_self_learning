@@ -44,43 +44,44 @@ import pytest
 def z_resistor(R: float) -> complex:
     """Impedance of a resistor: Z_R = R (purely real)."""
     # TODO: implement
-    ...
+    return R + 0j
 
 
 def z_inductor(L: float, omega: float) -> complex:
     """Impedance of an inductor: Z_L = jωL (purely imaginary, positive)."""
     # TODO: implement
-    ...
+    return omega*L*1j
 
 
 def z_capacitor(C: float, omega: float) -> complex:
     """Impedance of a capacitor: Z_C = 1/(jωC) (purely imaginary, negative)."""
     # TODO: implement
-    ...
+    return -1j/(omega*C)
 
 
 def resistance(Z: complex) -> float:
     """Resistive part R = Re{Z}."""
     # TODO: implement
-    ...
+    return Z.real
 
 
 def reactance(Z: complex) -> float:
     """Reactive part X = Im{Z} (signed)."""
     # TODO: implement
-    ...
+    return Z.imag
 
 
 def impedance_magnitude(Z: complex) -> float:
     """|Z| = sqrt(R² + X²)."""
     # TODO: implement
-    ...
+    return abs(Z)
 
 
 def impedance_angle(Z: complex) -> float:
     """Angle of Z in radians — the phase by which V leads I."""
     # TODO: implement
-    ...
+    _, phase = cmath.polar(Z)
+    return phase
 
 
 # ============================================================================
